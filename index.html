@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#3d9cf5">
+<title>RED BALL ADVENTURE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="game"></canvas>
+
+<!-- HUD -->
+<div id="hud" class="ingame">
+  <div class="pill" id="hLevel">LEVEL 1</div>
+  <div class="pill heart" id="hLives">♥♥♥</div>
+  <div class="pill"><i class="coinicon"></i><span id="hCoins">0</span></div>
+  <div class="pill star">★ <span id="hStars">0/3</span></div>
+  <div class="pill">Score <span id="hScore">0</span></div>
+</div>
+
+<!-- Top-right buttons -->
+<div id="topbtns">
+  <button id="btnPause" class="round ingame" title="Pause (P)">❚❚</button>
+  <button id="btnRestart" class="round ingame" title="Restart (R)">↻</button>
+  <button id="btnSound" class="round" title="Sound (M)">🔊</button>
+</div>
+
+<div id="banner"></div>
+
+<!-- Touch controls -->
+<div id="touch">
+  <div id="dpad">
+    <div id="bLeft" class="tbtn">◀</div>
+    <div id="bRight" class="tbtn">▶</div>
+  </div>
+  <div id="bJump" class="tbtn jump">▲</div>
+</div>
+
+<!-- Main menu -->
+<div id="menu" class="screen">
+  <h1 class="title"><span class="t1">RED BALL</span><span class="t2">ADVENTURE</span></h1>
+  <div class="logo-ball"><div class="eyes"><div class="eye"><i></i></div><div class="eye"><i></i></div></div><div class="smile"></div></div>
+  <button id="btnPlay" class="btn big">▶ PLAY</button>
+  <p class="help">
+    <b>A / D</b> or <b>← →</b> to roll &nbsp;•&nbsp; <b>Space</b> to jump<br>
+    <b>P</b> pause &nbsp;•&nbsp; <b>R</b> restart &nbsp;•&nbsp; <b>M</b> sound<br>
+    Stomp enemies, grab coins &amp; stars, reach the flag!
+  </p>
+  <button id="btnReset" class="link">Reset progress</button>
+</div>
+
+<!-- Level select -->
+<div id="levels" class="screen hidden">
+  <h2>SELECT LEVEL</h2>
+  <div id="lvlGrid"></div>
+  <div class="totals">Total stars: ★ <span id="totalStars">0</span>/30</div>
+  <button id="btnBack" class="btn">◀ BACK</button>
+</div>
+
+<!-- Pause -->
+<div id="pause" class="screen hidden">
+  <div class="panel">
+    <h2>PAUSED</h2>
+    <button id="pResume" class="btn">▶ RESUME</button>
+    <button id="pRestart" class="btn alt">↻ RESTART</button>
+    <button id="pLevels" class="btn alt">☰ LEVELS</button>
+    <button id="pMenu" class="btn alt">⌂ MENU</button>
+  </div>
+</div>
+
+<!-- Level complete -->
+<div id="complete" class="screen hidden">
+  <div class="panel">
+    <h2 id="cTitle">LEVEL COMPLETE!</h2>
+    <div class="stars big" id="cStars">★★★</div>
+    <div class="stats">
+      <div>Score <b id="cScore">0</b></div>
+      <div>Coins <b id="cCoins">0</b></div>
+      <div>Best <b id="cBest">0</b></div>
+    </div>
+    <button id="cNext" class="btn">NEXT LEVEL ▶</button>
+    <button id="cReplay" class="btn alt">↻ REPLAY</button>
+    <button id="cLevels" class="btn alt">☰ LEVELS</button>
+  </div>
+</div>
+
+<!-- Game over -->
+<div id="gameover" class="screen hidden">
+  <div class="panel">
+    <h2>GAME OVER</h2>
+    <p class="sub">You ran out of lives. Try again!</p>
+    <button id="gRetry" class="btn">↻ TRY AGAIN</button>
+    <button id="gLevels" class="btn alt">☰ LEVELS</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
